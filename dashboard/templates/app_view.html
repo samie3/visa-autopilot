@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h3>Application #{{a.id}} — {{a.destination}} <span class="pill s-{{a.status}}">{{a.status}}</span></h3>
+<p><a href="/clients/{{a.client_id}}">{{rec.passport.given_names}} {{rec.passport.surname}}</a> · {{a.visa_type}} {% if a.portal_ref %}· portal ref <b>{{a.portal_ref}}</b>{% endif %}</p>
+<table><tr><th>{{ t('gov_fee') }}</th><td><b>{{a.gov_fee if a.gov_fee is not none else '?'}} {{a.gov_currency or ''}}</b></td></tr>
+<tr><th>{{ t('service_fee') }}</th><td><b>{{a.service_fee}} {{a.service_currency}}</b></td></tr></table>
+<a class="btn btn2" href="/apps/{{a.id}}/quote" target="_blank">{{ t('quote')|striptags }} (print)</a></div>
+
+<div class="card"><h3>{{ t('start')|safe }}</h3>
+{% if adapter %}<p>Adapter: <b>{{adapter.name}}</b> <span class="pill s-{{adapter.status}}">{{adapter.status}}</span> <small>{{adapter.notes}}</small></p>
+<b>You will need to:</b><ol>{% for s in adapter.human_steps %}<li>{{s}}</li>{% endfor %}</ol>
+{% if problems %}<div class="warn"><b>Fix first:</b><ul>{% for p in problems %}<li>{{p}}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" action="/apps/{{a.id}}/start"><input type="hidden" name="csrf" value="{{csrf}}">
+<label>Resume link (Armenia: the CONFIRM link from the e-mail, if step 1 was already done)</label><input name="resume_link">
+<label><input type="checkbox" name="step" value="1" style="width:auto"> Pause before each NEXT</label>
+<button {{ 'disabled' if problems }}>Start</button></form>
+<p><small>The browser opens the official portal. The script stops before payment; it never pays, never solves captchas.</small></p>
+{% else %}<p>No adapter for this destination — apply by hand on the official portal.</p>{% endif %}</div>
+
+<div class="card"><h3>{{ t('status') }}</h3><form method="post" action="/apps/{{a.id}}/status" class="grid"><input type="hidden" name="csrf" value="{{csrf}}">
+<div><label>New status</label><select name="status">{% for s in STATUSES %}<option {{'selected' if s==a.status}}>{{s}}</option>{% endfor %}</select></div>
+<div><label>Portal application number</label><input name="portal_ref" value="{{a.portal_ref or ''}}"></div>
+<div><label>Note</label><input name="note"></div><div><button>Update</button></div></form>
+<pre style="white-space:pre-wrap;font-size:12px">{{a.notes}}</pre></div>
+
+<div class="card"><h3>{{ t('visa_pdf') }}</h3>
+{% for v in visas %}<div><a href="/clients/{{a.client_id}}/docs/{{v.name}}">{{v.name}}</a> <small>{{v.label}} · auto-delete after {{v.delete_after}}</small></div>{% endfor %}
+<form method="post" enctype="multipart/form-data" action="/apps/{{a.id}}/visa"><input type="hidden" name="csrf" value="{{csrf}}">
+<input type="file" name="file" accept=".pdf,image/*"><button>Attach issued visa (only the real one from the portal)</button></form></div>
+{% endblock %}

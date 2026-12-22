@@ -1,0 +1,463 @@
+{
+ "_about": "Eligibility + government-fee rules for Global Visa Autopilot. Each entry lists its official source and the date it was checked. 'confidence': verified_live = checked on the official portal itself on that date; reported = from an earlier official-portal check recorded in notes; unverified = not yet checked - do NOT quote to clients. Gov fees change: always re-check on the portal before quoting. Never promise approval.",
+ "schema_version": 1,
+ "destinations": [
+  {
+   "id": "armenia",
+   "name": "Armenia",
+   "name_ar": "أرمينيا",
+   "adapter": "armenia",
+   "adapter_status": "verified_dry_run",
+   "portal": "https://evisa.mfa.am",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "Visitor e-Visa, up to 21 days, single entry",
+     "gov_fee": 8,
+     "currency": "USD"
+    },
+    {
+     "name": "Visitor e-Visa, up to 120 days",
+     "gov_fee": 39,
+     "currency": "USD"
+    }
+   ],
+   "processing": "up to 3 working days (portal home page)",
+   "eligibility": {
+    "mode": "list",
+    "allowed": [
+     "BGD",
+     "IND",
+     "PAK",
+     "YEM",
+     "EGY",
+     "SDN",
+     "PHL",
+     "AFG",
+     "NGA",
+     "SYR",
+     "NPL",
+     "LKA",
+     "ETH",
+     "KEN",
+     "IDN",
+     "JOR"
+    ],
+    "notes": "Allowed list = nationalities the portal's own eligibility pre-check returned ALLOWED_FOR_EVISA (code 11002) for an ordinary passport, tourism purpose, on the check date. Other nationalities: run the portal check (scripts/recheck_portals.py). Arrival date must be within 55 days of applying (portal setting MAX_ALLOWED_DAYS=55). Needs a facial photo (jpg/png, min 250x250 px)."
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://evisa.mfa.am",
+    "https://evisa.mfa.am/check-eligibility"
+   ],
+   "checked_on": "2026-11-24",
+   "confidence": "verified_live"
+  },
+  {
+   "id": "qatar_a2",
+   "name": "Qatar - Hayya A2 (GCC residents)",
+   "name_ar": "قطر - هيا A2 (للمقيمين في دول الخليج)",
+   "adapter": "qatar",
+   "adapter_status": "assisted_unverified",
+   "portal": "https://hayya.qa",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "GCC resident e-Visa A2, single entry, 30 days",
+     "gov_fee": 100,
+     "currency": "QAR"
+    }
+   ],
+   "processing": "not stated in our check",
+   "eligibility": {
+    "mode": "all",
+    "notes": "Official site: open to GCC residents regardless of nationality. Passport and GCC residence permit valid 3+ months; job title must match the residence permit. Requires a Hayya account login (OTP) - Veo logs in."
+   },
+   "requires_residence_in": [
+    "SAU",
+    "ARE",
+    "QAT",
+    "BHR",
+    "KWT",
+    "OMN"
+   ],
+   "sources": [
+    "https://hayya.qa/en"
+   ],
+   "checked_on": "2026-11-24",
+   "confidence": "reported"
+  },
+  {
+   "id": "ethiopia",
+   "name": "Ethiopia",
+   "name_ar": "إثيوبيا",
+   "adapter": "ethiopia",
+   "adapter_status": "assisted_unverified",
+   "portal": "https://www.evisa.gov.et",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "Tourist e-Visa 30 days",
+     "gov_fee": 62,
+     "currency": "USD"
+    }
+   ],
+   "processing": "about 3 days",
+   "eligibility": {
+    "mode": "all",
+    "notes": "Reported open to all nationalities on 2026-11-03 official-portal check. Portal reachable from box on 2026-11-24."
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://www.evisa.gov.et/visa"
+   ],
+   "checked_on": "2026-11-03",
+   "confidence": "reported"
+  },
+  {
+   "id": "kenya",
+   "name": "Kenya eTA",
+   "name_ar": "كينيا - تصريح السفر الإلكتروني",
+   "adapter": "kenya",
+   "adapter_status": "assisted_unverified",
+   "portal": "https://www.etakenya.go.ke",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "Electronic Travel Authorisation (valid for travel within 90 days of issue)",
+     "gov_fee": 30,
+     "currency": "USD"
+    }
+   ],
+   "processing": "3 working days, sometimes longer (portal How to Apply page)",
+   "eligibility": {
+    "mode": "all_except_exempt",
+    "exempt": [
+     "BHS",
+     "BRB",
+     "BLZ",
+     "BWA",
+     "BRN",
+     "BDI",
+     "COM",
+     "COG",
+     "CYP",
+     "COD",
+     "DMA",
+     "ERI",
+     "SWZ",
+     "ETH",
+     "FJI",
+     "GHA",
+     "GRD",
+     "GUY",
+     "JAM",
+     "KEN",
+     "KIR",
+     "LSO",
+     "MWI",
+     "MYS",
+     "MDV",
+     "MUS",
+     "MOZ",
+     "NAM",
+     "NRU",
+     "PNG",
+     "GMB",
+     "RWA",
+     "WSM",
+     "SMR",
+     "SLE",
+     "SGP",
+     "SLB",
+     "ZAF",
+     "SSD",
+     "LCA",
+     "VCT",
+     "TON",
+     "TUV",
+     "UGA",
+     "TZA",
+     "VUT",
+     "ZMB",
+     "ZWE",
+     "KNA",
+     "TTO"
+    ],
+    "notes": "Everyone needs an eTA except the exempt list shown on the portal start page (captured 2026-11-24). An earlier (2026-11-03) note said Sudan, Nigeria and Egypt were exempt; the 2026-11-24 live list does NOT include them - treat them as needing an eTA and re-check. Fee US$30 from 2026-11-03 check."
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://www.etakenya.go.ke/form/apply/start",
+    "https://etakenya.go.ke/form/apply/how-to-apply?type=tourist"
+   ],
+   "checked_on": "2026-11-24",
+   "confidence": "verified_live"
+  },
+  {
+   "id": "thailand",
+   "name": "Thailand e-Visa",
+   "name_ar": "تايلاند - تأشيرة إلكترونية",
+   "adapter": "thailand",
+   "adapter_status": "assisted_unverified",
+   "portal": "https://www.thaievisa.go.th",
+   "route_class": "C",
+   "visa_types": [
+    {
+     "name": "Tourist e-Visa",
+     "gov_fee": null,
+     "currency": null
+    }
+   ],
+   "processing": "not recorded",
+   "eligibility": {
+    "mode": "list",
+    "allowed": [
+     "SDN",
+     "YEM",
+     "AFG",
+     "NGA",
+     "PAK",
+     "BGD",
+     "EGY",
+     "IND"
+    ],
+    "notes": "Reported accepted on the official e-Visa site (2026-11-03). Fee depends on applying location - check on portal. Requires account (sign-up + login) - Veo logs in."
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://www.thaievisa.go.th"
+   ],
+   "checked_on": "2026-11-03",
+   "confidence": "reported"
+  },
+  {
+   "id": "srilanka",
+   "name": "Sri Lanka ETA",
+   "name_ar": "سريلانكا - تصريح سفر إلكتروني",
+   "adapter": "srilanka",
+   "adapter_status": "assisted_unverified",
+   "portal": "https://eta.gov.lk/slvisa/",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "Tourist ETA",
+     "gov_fee": null,
+     "currency": "USD"
+    }
+   ],
+   "processing": "not recorded",
+   "eligibility": {
+    "mode": "unknown",
+    "free_for": [
+     "IND",
+     "PAK"
+    ],
+    "notes": "Earlier checks conflicted on which countries get a free ETA (7 vs 40). Recorded: free for India and Pakistan. Portal showed a Maintenance page on 2026-11-24. Re-check before quoting."
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://eta.gov.lk/slvisa/"
+   ],
+   "checked_on": "2026-11-03",
+   "confidence": "reported"
+  },
+  {
+   "id": "egypt",
+   "name": "Egypt e-Visa",
+   "name_ar": "مصر - تأشيرة إلكترونية",
+   "adapter": null,
+   "adapter_status": "none",
+   "portal": "https://visa2egypt.gov.eg",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "Single entry",
+     "gov_fee": 30,
+     "currency": "USD"
+    },
+    {
+     "name": "Multiple entry",
+     "gov_fee": 65,
+     "currency": "USD"
+    }
+   ],
+   "processing": "not recorded",
+   "eligibility": {
+    "mode": "list",
+    "allowed": [
+     "IND"
+    ],
+    "checked_against": [
+     "BGD",
+     "IND",
+     "PAK",
+     "YEM",
+     "EGY",
+     "SDN",
+     "PHL"
+    ],
+    "notes": "Of BD/IN/PK/YE/EG/SD/PH only India was eligible. Other nationalities not checked. (Checked in the batch-1 official-portal pass, Nov 2026; exact day approximate.)"
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://visa2egypt.gov.eg"
+   ],
+   "checked_on": "2026-11-24",
+   "confidence": "reported"
+  },
+  {
+   "id": "india",
+   "name": "India e-Visa",
+   "name_ar": "الهند - تأشيرة إلكترونية",
+   "adapter": null,
+   "adapter_status": "none",
+   "portal": "https://indianvisaonline.gov.in/evisa/",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "e-Tourist Visa",
+     "gov_fee": null,
+     "currency": null
+    }
+   ],
+   "processing": "not recorded",
+   "eligibility": {
+    "mode": "list",
+    "allowed": [
+     "BGD"
+    ],
+    "not_allowed": [
+     "SDN",
+     "YEM",
+     "NGA",
+     "EGY",
+     "PAK"
+    ],
+    "notes": "Afghans use indianvisaonline.gov.in/avisa. Fee depends on nationality - check portal."
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://indianvisaonline.gov.in/evisa/"
+   ],
+   "checked_on": "2026-11-03",
+   "confidence": "reported"
+  },
+  {
+   "id": "oman_gcc",
+   "name": "Oman - GCC resident visa",
+   "name_ar": "عُمان - تأشيرة المقيمين في الخليج",
+   "adapter": null,
+   "adapter_status": "none",
+   "portal": "https://evisa.rop.gov.om",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "GCC resident visa",
+     "gov_fee": null,
+     "currency": "OMR"
+    }
+   ],
+   "processing": "not recorded",
+   "eligibility": {
+    "mode": "unknown",
+    "notes": "Only for GCC residents in certain professions; fee not shown on site."
+   },
+   "requires_residence_in": [
+    "SAU",
+    "ARE",
+    "QAT",
+    "BHR",
+    "KWT",
+    "OMN"
+   ],
+   "sources": [
+    "https://evisa.rop.gov.om"
+   ],
+   "checked_on": "2026-11-24",
+   "confidence": "reported"
+  },
+  {
+   "id": "uae_visit",
+   "name": "UAE visit visa",
+   "name_ar": "الإمارات - تأشيرة زيارة",
+   "adapter": null,
+   "adapter_status": "none",
+   "portal": "https://smart.gdrfad.gov.ae",
+   "route_class": "C",
+   "visa_types": [
+    {
+     "name": "Visit visa (application fee + per month)",
+     "gov_fee": 100,
+     "currency": "AED",
+     "notes": "AED 100 to apply + AED 100 per month (ICP site)"
+    }
+   ],
+   "processing": "not recorded",
+   "eligibility": {
+    "mode": "unknown",
+    "notes": "ICP site lists fees but no nationality rules."
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://icp.gov.ae"
+   ],
+   "checked_on": "2026-11-24",
+   "confidence": "reported"
+  },
+  {
+   "id": "azerbaijan",
+   "name": "Azerbaijan ASAN e-Visa",
+   "name_ar": "أذربيجان - تأشيرة أسان الإلكترونية",
+   "adapter": "azerbaijan",
+   "adapter_status": "assisted_unverified",
+   "portal": "https://evisa.gov.az",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "e-Visa",
+     "gov_fee": null,
+     "currency": "USD"
+    }
+   ],
+   "processing": "not recorded",
+   "eligibility": {
+    "mode": "unknown",
+    "notes": "Not verified: portal showed a Cloudflare bot check to our server on 2026-11-24. Check on the portal from Veo's PC."
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://evisa.gov.az"
+   ],
+   "checked_on": null,
+   "confidence": "unverified"
+  },
+  {
+   "id": "djibouti",
+   "name": "Djibouti e-Visa",
+   "name_ar": "جيبوتي - تأشيرة إلكترونية",
+   "adapter": "djibouti",
+   "adapter_status": "assisted_unverified",
+   "portal": "https://www.evisa.gouv.dj",
+   "route_class": "B",
+   "visa_types": [
+    {
+     "name": "e-Visa",
+     "gov_fee": null,
+     "currency": null
+    }
+   ],
+   "processing": "not recorded",
+   "eligibility": {
+    "mode": "unknown",
+    "notes": "Not verified. Portal requires sign-up + e-mail confirmation + login before applying (seen 2026-11-24)."
+   },
+   "requires_residence_in": null,
+   "sources": [
+    "https://www.evisa.gouv.dj"
+   ],
+   "checked_on": null,
+   "confidence": "unverified"
+  }
+ ]
+}

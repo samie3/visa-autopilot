@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<div class="card"><h3>{{ t('clients') }}</h3>
+<a class="btn" href="/clients/new">+ {{ t('new_client') }}</a>
+<table><tr><th>ID</th><th>Name</th><th>Nationality</th><th>Created</th></tr>
+{% for c in clients %}<tr><td><a href="/clients/{{c.id}}">{{c.id}}</a></td><td>{{c.name}}</td><td>{{c.nationality}}</td><td><small>{{c.created}}</small></td></tr>
+{% else %}<tr><td colspan=4>No clients yet.</td></tr>{% endfor %}</table></div>{% endblock %}
