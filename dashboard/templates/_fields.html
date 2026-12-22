@@ -1,0 +1,18 @@
+{% set F = [
+ ('passport','surname','Surname (as in MRZ)','اللقب'),('passport','given_names','Given names','الاسم'),('passport','middle_name','Middle name (optional)','الاسم الأوسط'),
+ ('passport','passport_number','Passport number','رقم الجواز'),('passport','nationality','Nationality code','رمز الجنسية'),('passport','issuing_country','Issuing country code','بلد الإصدار'),
+ ('passport','sex','Sex (M/F)','الجنس'),('passport','birth_date','Date of birth (YYYY-MM-DD)','تاريخ الميلاد'),('passport','birth_place','Place of birth','مكان الميلاد'),
+ ('passport','birth_country','Country of birth code','بلد الميلاد'),('passport','issue_date','Passport issue date','تاريخ الإصدار'),('passport','expiry_date','Passport expiry date','تاريخ الانتهاء'),
+ ('passport','document_type','Document type','نوع الوثيقة'),
+ ('contact','email','Email (portal sends links here)','البريد الإلكتروني'),('contact','phone','Phone','الهاتف'),
+ ('residence','country','Residence country code','بلد الإقامة'),('residence','permit_number','Residence permit (Iqama) no.','رقم الإقامة'),
+ ('residence','permit_expiry','Residence permit expiry','انتهاء الإقامة'),('residence','job_title','Job title on permit','المهنة في الإقامة'),
+ ('profile','occupation','Occupation','المهنة'),('profile','current_address','Current address (latin, max 40)','العنوان الحالي'),
+ ('trip','purpose','Trip purpose (TOURISM, BUSINESS...)','الغرض'),('trip','duration','Duration SHORT/LONG (Armenia)','المدة'),
+ ('trip','arrival_date','Arrival date (YYYY-MM-DD)','تاريخ الوصول'),('trip','address_in_armenia','Address at destination','العنوان في بلد الوجهة'),
+ ('trip','phone_in_armenia','Phone at destination','الهاتف في بلد الوجهة')] %}
+<div class="grid">{% for s,k,en,ar in F %}<div><label>{{en}}<span class="ar">{{ar}}</span></label>
+<input name="{{s}}.{{k}}" id="{{s}}.{{k}}" value="{{ rec[s][k] or '' }}"></div>{% endfor %}
+<div><label>Ever convicted of an offence? (client must answer)<span class="ar">هل سبق إدانته بجريمة؟</span></label>
+<select name="profile.prior_offence"><option value="">-- ask client --</option>
+<option value="no" {{ 'selected' if rec.profile.prior_offence=='no' }}>No / لا</option><option value="yes" {{ 'selected' if rec.profile.prior_offence=='yes' }}>Yes / نعم</option></select></div></div>

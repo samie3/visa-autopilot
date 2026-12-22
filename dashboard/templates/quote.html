@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Quote #{{a.id}}</title>
+<style>body{font:15px Segoe UI,Tahoma,sans-serif;max-width:720px;margin:30px auto;color:#1f2933}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ccd;padding:8px;text-align:left}.ar{direction:rtl;text-align:right;color:#333}</style></head>
+<body><h2>Global Visa Autopilot — Quote / عرض سعر</h2>
+<p>Date: {{today}} · Ref: Q-{{a.id}}<br>Client: {{rec.passport.given_names}} {{rec.passport.surname}} ({{rec.passport.nationality}})<br>Service: {{a.destination}} — {{a.visa_type}}</p>
+<table><tr><th>Item / البند</th><th>Amount / المبلغ</th><th>Note</th></tr>
+<tr><td>Government fee / الرسوم الحكومية</td><td>{{q.government_fee.amount if q.government_fee.amount is not none else 'to confirm on portal'}} {{q.government_fee.currency or ''}}</td><td>{{q.government_fee.note}}</td></tr>
+<tr><td>Service fee / رسوم الخدمة</td><td>{{q.service_fee.amount}} {{q.service_fee.currency}}</td><td>{{q.service_fee.note}}</td></tr></table>
+<p>The government fee is paid directly on the official government portal, at cost, with no mark-up. Approval is decided only by the destination government; we never guarantee a visa. Government fees are non-refundable if refused.</p>
+<p class="ar">تُدفع الرسوم الحكومية مباشرة على البوابة الرسمية بدون أي زيادة. قرار الموافقة يعود لحكومة الدولة فقط ولا نضمن إصدار التأشيرة. الرسوم الحكومية غير قابلة للاسترداد في حال الرفض.</p>
+<button onclick="print()">Print / Save as PDF</button></body></html>

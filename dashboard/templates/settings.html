@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<form class="card" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><h3>{{ t('settings') }}</h3>
+<div class="grid"><div><label>Auto-delete documents after N days<span class="ar">حذف المستندات تلقائياً بعد عدد أيام</span></label><input name="retention_days" type="number" min=1 max=3650 value="{{s.retention_days}}"></div>
+<div><label>Default service fee</label><input name="service_fee_default" value="{{s.service_fee_default}}"></div>
+<div><label>Service fee currency</label><input name="service_currency" value="{{s.service_currency}}" maxlength=3></div></div>
+<p><small>New retention applies to documents uploaded from now on. Expired documents are deleted at every dashboard start and when you save here. Card numbers, CVV, bank or portal passwords are never stored.</small></p>
+<button>{{ t('save')|striptags }}</button></form>{% endblock %}

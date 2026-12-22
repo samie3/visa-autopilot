@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h3>{{rec.passport.given_names}} {{rec.passport.surname}} <small>{{rec.id}} · {{rec.passport.nationality}} · resident {{rec.residence.country}}</small></h3>
+<small>Consent: {{ 'YES ' ~ rec.consent.at ~ ' (' ~ rec.consent.how ~ ')' if rec.consent.given else 'NO' }}</small>
+{% if problems %}<div class="warn"><b>Missing / to fix:</b><ul>{% for p in problems %}<li>{{p}}</li>{% endfor %}</ul></div>{% endif %}
+<details><summary>Edit client data</summary><form method="post" action="/clients/{{rec.id}}/edit"><input type="hidden" name="csrf" value="{{csrf}}">
+{% include "_fields.html" %}<button>{{ t('save')|striptags }}</button></form></details></div>
+
+<div class="card"><h3>{{ t('applications') }}</h3>
+<table>{% for a in apps %}<tr><td><a href="/apps/{{a.id}}">#{{a.id}}</a></td><td>{{a.destination}}</td><td><small>{{a.visa_type}}</small></td><td><span class="pill s-{{a.status}}">{{a.status}}</span></td></tr>{% endfor %}</table>
+<form method="post" action="/clients/{{rec.id}}/apps" class="grid"><input type="hidden" name="csrf" value="{{csrf}}">
+<div><label>{{ t('destination') }} / visa</label><select name="destvt" id="destvt" onchange="const [d,v]=this.value.split('|');dest.value=d;vt.value=v;">
+{% for r in elig if r.status in ('eligible','check_portal') %}{% for v in r.visa_types %}<option value="{{r.id}}|{{loop.index0}}">{{r.name}} — {{v.name}} ({{v.gov_fee if v.gov_fee is not none else '?'}} {{v.currency or ''}}) [{{r.status}}]</option>{% endfor %}{% endfor %}
+</select><input type="hidden" name="destination" id="dest"><input type="hidden" name="visa_type" id="vt"></div>
+<div><label>{{ t('service_fee') }}</label><input name="service_fee" value="{{fee_default}}"></div>
+<div><label>Currency</label><input name="service_currency" value="{{fee_cur}}" maxlength=3></div>
+<div><button onclick="destvt.onchange()">Create application + quote</button></div></form></div>
+
+{% include "_elig_table.html" %}
+
+<div class="card"><h3>{{ t('documents') }}</h3><table>
+{% for d in docs %}<tr><td>{{d.kind}}</td><td><a href="/clients/{{rec.id}}/docs/{{d.name}}">{{d.name}}</a> <small>{{d.label}}</small></td><td><small>auto-delete after {{d.delete_after}}</small></td></tr>{% endfor %}</table>
+<form method="post" enctype="multipart/form-data" action="/clients/{{rec.id}}/docs" class="grid"><input type="hidden" name="csrf" value="{{csrf}}">
+<div><label>Kind</label><select name="kind"><option value="photo">Personal photo</option><option value="passport">Passport scan</option><option value="supporting">Supporting document</option></select></div>
+<div><label>Supporting type (e.g. Resident permit, Hotel reservation, Air ticket)</label><input name="label"></div>
+<div><label>File</label><input type="file" name="file"></div><div><button>Upload (encrypted)</button></div></form></div>
+
+<form class="card" method="post" action="/clients/{{rec.id}}/delete"><input type="hidden" name="csrf" value="{{csrf}}">
+<b>{{ t('delete_all') }}</b> <small>Type DELETE:</small> <input name="confirm" style="width:120px"> <button class="danger">Delete</button></form>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block body %}
+<form method="post" enctype="multipart/form-data" class="card"><input type="hidden" name="csrf" value="{{csrf}}">
+<h3>{{ t('new_client') }}</h3>
+<div class="grid"><div><label>{{ t('passport_image') }}</label><input type="file" name="passport_image" id="pimg" accept="image/*,.pdf"></div>
+<div><label>{{ t('facial_photo') }}</label><input type="file" name="facial_photo" accept="image/*"></div>
+<div><button type="button" id="readmrz">{{ t('read_mrz')|striptags }}</button> <small id="mrzst"></small></div></div>
+<details><summary><small>Or type the 2 MRZ lines</small></summary><textarea id="mrztext" rows=2 style="font-family:monospace"></textarea>
+<button type="button" id="parsemrz" class="btn2">Parse</button></details>
+<p class="warn">After reading, compare every field with the passport. MRZ has no issue date or place of birth - type them from the photo page.</p>
+{% include "_fields.html" %}
+<label style="margin-top:14px"><input type="checkbox" name="consent" value="yes" style="width:auto"> {{ t('consent')|safe }}</label>
+<label>How consent was given (e.g. "WhatsApp 24/11")</label><input name="consent_how">
+<button>{{ t('save')|striptags }}</button></form>
+<script>
+const csrf="{{csrf}}";
+function fill(m){ if(m.error){mrzst.textContent='Error: '+m.error;return;}
+ const map={surname:'passport.surname',given_names:'passport.given_names',passport_number:'passport.passport_number',nationality:'passport.nationality',
+ issuing_country:'passport.issuing_country',sex:'passport.sex',birth_date:'passport.birth_date',expiry_date:'passport.expiry_date'};
+ for(const[k,id] of Object.entries(map)){const el=document.getElementById(id); if(el&&m[k]){el.value=m[k];el.style.background='#fff8d0';}}
+ const bc=document.getElementById('passport.birth_country'); if(bc&&!bc.value) {bc.value=m.nationality||'';bc.style.background='#fff8d0';}
+ mrzst.textContent = m.valid ? 'MRZ read - check digits OK. Still verify against the passport.' : 'MRZ read but check digits FAILED - correct by hand.';}
+async function post(fd){fd.append('csrf',csrf);const r=await fetch('/api/mrz',{method:'POST',body:fd});fill(await r.json());}
+readmrz.onclick=()=>{if(!pimg.files[0]){mrzst.textContent='Choose the passport image first';return;}mrzst.textContent='Reading...';const fd=new FormData();fd.append('passport_image',pimg.files[0]);post(fd);};
+parsemrz.onclick=()=>{const fd=new FormData();fd.append('mrz_text',mrztext.value);post(fd);};
+</script>{% endblock %}

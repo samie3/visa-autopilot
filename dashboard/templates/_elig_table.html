@@ -1,0 +1,11 @@
+<div class="card"><h3>Destinations for {{ nat or rec.passport.nationality }} passport</h3>
+<p class="warn">Fees and rules come from official portals on the "checked" date. Re-check on the portal before quoting. {{ t('no_guarantee')|safe }}</p>
+<table><tr><th>{{ t('destination') }}</th><th>Result</th><th>Gov fee</th><th>Processing</th><th>Automation</th><th>Source / checked</th></tr>
+{% for r in (results if results is defined else elig) %}<tr>
+<td><b>{{r.name}}</b><span class="ar">{{r.name_ar}}</span></td>
+<td><span class="pill s-{{r.status}}">{{r.status}}</span><br><small>{{r.reason}}</small></td>
+<td>{% for v in r.visa_types %}<div><small>{{v.name}}:</small> <b>{{ v.gov_fee if v.gov_fee is not none else '?' }} {{ v.currency or '' }}</b></div>{% endfor %}</td>
+<td><small>{{r.processing}}</small></td>
+<td><span class="pill s-{{r.adapter_status}}">{{r.adapter_status}}</span></td>
+<td><small><span class="pill s-{{r.confidence}}">{{r.confidence}}</span> {{r.checked_on or 'never'}}{% if r.stale %} <b>STALE</b>{% endif %}<br>
+{% for s in r.sources %}<a href="{{s}}" target="_blank" rel="noopener">{{s}}</a><br>{% endfor %}{{r.notes}}</small></td></tr>{% endfor %}</table></div>

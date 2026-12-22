@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><form class="grid"><div><label>{{ t('nationality') }}</label><input name="nat" value="{{nat}}" maxlength=3 required></div>
+<div><label>{{ t('residence') }}</label><input name="res" value="{{res}}" maxlength=3></div><div><button>Check</button></div></form></div>
+{% if nat %}{% include "_elig_table.html" %}{% endif %}
+{% endblock %}

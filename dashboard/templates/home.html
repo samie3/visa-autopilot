@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h3>{{ t('applications') }}</h3>
+<p>{% for s,n in counts.items() if n %}<span class="pill s-{{s}}">{{s}}: {{n}}</span> {% endfor %}</p>
+<table><tr><th>#</th><th>Client</th><th>{{ t('destination') }}</th><th>Visa</th><th>{{ t('status') }}</th><th>Updated</th></tr>
+{% for a in apps %}<tr><td><a href="/apps/{{a.id}}">#{{a.id}}</a></td><td><a href="/clients/{{a.client_id}}">{{ names.get(a.client_id, a.client_id) }}</a></td>
+<td>{{a.destination}}</td><td><small>{{a.visa_type}}</small></td><td><span class="pill s-{{a.status}}">{{a.status}}</span></td><td><small>{{a.updated}}</small></td></tr>
+{% else %}<tr><td colspan=6>No applications yet. Start with <a href="/clients/new">a new client</a>.</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>{{ t('eligibility') }}</h3>
+<form action="/eligibility" class="grid"><div><label>{{ t('nationality') }}</label><input name="nat" maxlength=3 required></div>
+<div><label>{{ t('residence') }}</label><input name="res" value="SAU" maxlength=3></div><div><button>Check</button></div></form></div>
+{% endblock %}

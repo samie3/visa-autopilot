@@ -1,0 +1,27 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Private app data (encrypted client records, keys, logs, screenshots) - NEVER commit
+/data/
+*.log
+/data/logs/
+
+# Secrets / local config
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Archives built locally
+*.zip

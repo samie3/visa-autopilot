@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Visa Autopilot</title>
+<style>
+body{font:15px system-ui,Segoe UI,Tahoma,sans-serif;margin:0;background:#f4f6f8;color:#1f2933}
+header{background:#102a43;color:#fff;padding:10px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none;font-size:14px} header b{font-size:17px;margin-right:12px}
+main{max-width:1150px;margin:18px auto;padding:0 14px}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px #0002}
+table{border-collapse:collapse;width:100%} td,th{padding:6px 8px;border-bottom:1px solid #e4e7eb;text-align:left;vertical-align:top}
+th{background:#f0f4f8;font-size:13px}
+.ar{display:block;font-size:12px;color:#52606d;font-family:Tahoma,Segoe UI,sans-serif}
+label{display:block;font-size:13px;margin-top:8px} input,select,textarea{width:100%;padding:6px;border:1px solid #bcccdc;border-radius:6px;box-sizing:border-box;font:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px}
+button,.btn{background:#2680c2;color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block;margin-top:8px}
+.btn2{background:#e4e7eb;color:#1f2933} .danger{background:#c62828}
+.flash{padding:10px;border-radius:6px;margin-bottom:10px} .flash.ok{background:#e3f9e5} .flash.error{background:#ffe3e3}
+.pill{padding:2px 8px;border-radius:12px;font-size:12px;background:#e4e7eb;white-space:nowrap}
+.s-eligible,.s-approved,.s-verified_dry_run,.s-verified_live{background:#c6f7d0}.s-not_eligible,.s-rejected,.s-error,.s-unverified{background:#ffd6d6}
+.s-check_portal,.s-filled_awaiting_payment,.s-assisted_unverified,.s-reported{background:#fff3c4}.s-exempt,.s-submitted{background:#d6ecff}
+.warn{background:#fff3c4;padding:8px;border-radius:6px} small{color:#52606d}
+</style></head><body>
+<header><b>{{ t('app')|safe }}</b>
+<a href="/">{{ t('home') }}</a><a href="/clients">{{ t('clients') }}</a><a href="/clients/new">{{ t('new_client') }}</a>
+<a href="/eligibility">{{ t('eligibility') }}</a><a href="/audit">{{ t('audit') }}</a><a href="/settings">{{ t('settings') }}</a>
+<a href="/service" target="_blank">{{ t('service') }}</a></header>
+<main>
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c,m in msgs %}<div class="flash {{c}}">{{m}}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main></body></html>
